@@ -11,6 +11,9 @@
 <option value="{{ $kategori->id }}" @selected((string)$kategoriId === (string)$kategori->id)>{{ $kategori->nama }}</option>
 @endforeach
 </select></p><button type="submit">Terapkan</button></form>
+@if ($errors->any())
+<ul>@foreach ($errors->all() as $pesan) <li>{{ $pesan }}</li> @endforeach</ul>
+@endif
 @can('kelola-buku') <p><a href="{{ route('buku.create') }}">Tambah Buku</a></p> @endcan
 @if (session('status')) <p>{{ session('status') }}</p> @endif
 <table border="1"><tr><th>Kode</th><th>Judul</th><th>Kategori</th>
